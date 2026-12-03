@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Jittle Essence</title>
+  <meta name="description" content="Browse the full Jittle Essence perfume collection.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-peach">
+  <div class="announce">Stand out from the crowd &nbsp;·&nbsp; Order easily on WhatsApp</div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <img src="images/logo-emblem.png" alt="" class="logo-img">
+        <span class="logo-text">Jittle <span>Essence</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" aria-current="page">Collection</a>
+        <a href="index.html#about">About</a>
+        <a href="https://wa.me/233545806882" target="_blank" rel="noopener">Contact</a>
+      </nav>
+      <button class="cart-btn" data-cart-open aria-label="Open cart">
+        Cart <span class="badge" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>The collection</h1>
+        <p class="lead">Every fragrance, in one place.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" id="filters"></div>
+          <div class="toolbar-right">
+            <input type="search" id="search" placeholder="Search perfumes…" aria-label="Search perfumes">
+            <select id="sort" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+        <p class="result-count" id="result-count"></p>
+        <div class="grid" id="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="images/logo-full.png" alt="Jittle Essence — stand out from the crowd" class="footer-logo">
+      <nav class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#about">About</a>
+        <a href="https://wa.me/233545806882" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+      <p>&copy; <span id="year"></span> Jittle Essence. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/233545806882" target="_blank" rel="noopener">💬 Chat with us</a>
+
+  <!-- Cart drawer -->
+  <div class="overlay" data-cart-close></div>
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" data-cart-close aria-label="Close cart">✕</button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">GH₵0.00</strong></div>
+      <button class="btn btn-block" data-checkout>Checkout</button>
+    </div>
+    <!-- Checkout form: shown when the customer clicks Checkout -->
+    <form class="checkout" id="checkout" hidden>
+      <label>Your name
+        <input type="text" id="order-name" required autocomplete="name">
+      </label>
+      <label>Delivery location
+        <input type="text" id="order-location" placeholder="Area, landmark or address" required>
+      </label>
+      <label>Payment method
+        <select id="order-payment" required>
+          <option value="" disabled selected>Choose how you will pay</option>
+          <option>Mobile Money</option>
+          <option>Cash on delivery</option>
+          <option>Bank transfer</option>
+        </select>
+      </label>
+      <label>Anything else we should know? (optional)
+        <textarea id="order-notes" rows="3" placeholder="e.g. preferred delivery time"></textarea>
+      </label>
+      <button type="submit" class="btn btn-block">Send order on WhatsApp</button>
+      <button type="button" class="btn btn-ghost btn-block" data-checkout-back>Back to cart</button>
+    </form>
+  </aside>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
